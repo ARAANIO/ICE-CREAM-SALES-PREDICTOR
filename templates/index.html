@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ice Cream Sales Predictor</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img
+          src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=200&h=150&fit=crop&crop=center"
+          alt="Ice Cream"
+          class="ice-cream-img"
+        />
+        <h1>Ice Cream Sales Predictor</h1>
+      </div>
+      <form action="/predict" method="post">
+        <label for="temperature">Temperature (°F):</label>
+        <input
+          type="number"
+          id="temperature"
+          name="temperature"
+          step="0.1"
+          required
+        />
+        <button type="submit">Predict Sales</button>
+      </form>
+      {% if prediction %}
+      <div class="result">
+        <h2>Predicted Ice Cream Sales: {{ prediction }}</h2>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
